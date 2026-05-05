@@ -1,0 +1,6 @@
+[build]
+  command = "npm install && npm install --prefix netlify/functions"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "nft"

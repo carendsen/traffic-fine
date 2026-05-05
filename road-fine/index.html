@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Road Fine Appeal — Official Administrative Office</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; background: #f0f2f5; color: #1a1a1a; font-size: 15px; }
+    .flag-bar { height: 5px; background: linear-gradient(to right, #009246 33%, #ffffff 33%, #ffffff 66%, #ce2b37 66%); }
+    .header { background: #fff; border-bottom: 1px solid #d9d9d9; padding: 16px 32px; display: flex; align-items: center; gap: 18px; }
+    .logo-circle { width: 52px; height: 52px; border-radius: 50%; background: #003399; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo-circle span { color: #fff; font-size: 19px; font-weight: 600; }
+    .org-info h1 { font-size: 15px; font-weight: 600; color: #1a1a1a; }
+    .org-info p  { font-size: 12px; color: #666; margin-top: 2px; }
+    .breadcrumb { padding: 9px 32px; font-size: 12px; color: #666; background: #f8f8f8; border-bottom: 1px solid #e5e5e5; }
+    .breadcrumb a { color: #003399; text-decoration: none; }
+    .main { padding: 32px; max-width: 680px; margin: 0 auto; }
+    .page-title { font-size: 22px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; }
+    .page-sub { font-size: 14px; color: #555; margin-bottom: 28px; line-height: 1.7; }
+    .info-box { background: #e8f0fb; border-left: 4px solid #003399; padding: 13px 16px; border-radius: 0 6px 6px 0; margin-bottom: 28px; font-size: 13.5px; color: #1a2a4a; line-height: 1.65; }
+    .form-card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 26px 28px; margin-bottom: 20px; }
+    .section-label { font-size: 11px; font-weight: 700; color: #003399; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid #e8e8e8; padding-bottom: 10px; margin-bottom: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+    .form-row.full { grid-template-columns: 1fr; }
+    .form-row:last-child { margin-bottom: 0; }
+    .form-group label { display: block; font-size: 12px; color: #444; margin-bottom: 5px; font-weight: 600; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .form-group label .req { color: #cc0000; margin-left: 2px; }
+    .form-group input, .form-group textarea { width: 100%; padding: 9px 11px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; color: #1a1a1a; background: #f9f9f9; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; transition: border-color 0.15s, box-shadow 0.15s; }
+    .form-group textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+    .form-group input:focus, .form-group textarea:focus { outline: none; background: #fff; border-color: #003399; box-shadow: 0 0 0 3px rgba(0,51,153,0.1); }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: #bbb; }
+    .form-group input[readonly] { background: #f0f0f0; color: #555; border-color: #e0e0e0; cursor: default; }
+    .form-group input[readonly]:focus { border-color: #e0e0e0; box-shadow: none; }
+    .char-count { font-size: 11px; color: #aaa; text-align: right; margin-top: 4px; }
+    .amount-badge { display: inline-block; background: #fff3f3; border: 1px solid #f5c0c0; border-radius: 6px; padding: 10px 16px; font-size: 22px; font-weight: 700; color: #cc0000; letter-spacing: -0.5px; }
+    .appeal-options { display: flex; flex-direction: column; gap: 14px; }
+    .appeal-option { border: 1.5px solid #ddd; border-radius: 8px; padding: 16px 18px; cursor: pointer; transition: border-color 0.15s, background 0.15s; display: flex; align-items: flex-start; gap: 14px; }
+    .appeal-option:hover { border-color: #003399; background: #f5f8ff; }
+    .appeal-option.selected { border-color: #003399; background: #f0f5ff; }
+    .appeal-option input[type="radio"] { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: #003399; cursor: pointer; }
+    .appeal-option-text h3 { font-size: 14px; font-weight: 600; color: #1a1a1a; margin-bottom: 3px; }
+    .appeal-option-text p { font-size: 12.5px; color: #666; line-height: 1.55; }
+    .privacy-notice { font-size: 12px; color: #777; line-height: 1.65; margin-bottom: 18px; padding: 10px 14px; background: #fafafa; border: 1px solid #ebebeb; border-radius: 5px; }
+    .privacy-notice a { color: #003399; }
+    .submit-btn { background: #003399; color: #fff; border: none; padding: 13px 36px; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; letter-spacing: 0.02em; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; transition: background 0.15s; }
+    .submit-btn:hover { background: #0040cc; }
+    .submit-btn:active { background: #002277; }
+    .success-banner { display: none; background: #e6f4ea; border: 1px solid #34a853; border-radius: 7px; padding: 16px 20px; font-size: 14px; color: #1e6b33; margin-bottom: 24px; line-height: 1.6; }
+    .footer { background: #1a1a2e; color: rgba(255,255,255,0.6); padding: 22px 32px; margin-top: 40px; font-size: 12px; line-height: 1.8; }
+    .footer-inner { max-width: 680px; margin: 0 auto; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+    .footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+    .footer-links { display: flex; gap: 16px; }
+    @media (max-width: 600px) {
+      .header { padding: 14px 16px; }
+      .breadcrumb { padding: 9px 16px; }
+      .main { padding: 20px 16px; }
+      .form-card { padding: 18px 16px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer { padding: 18px 16px; }
+      .footer-inner { flex-direction: column; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="flag-bar"></div>
+
+<header class="header">
+  <div class="logo-circle"><span>RI</span></div>
+  <div class="org-info">
+    <h1>Official Road Fine Administrative Office</h1>
+    <p>Italian Republic &mdash; Ministry of Infrastructure and Transport</p>
+  </div>
+</header>
+
+<div class="breadcrumb">
+  <a href="#">Home</a> &rsaquo; Road Fine Appeal
+</div>
+
+<main class="main">
+
+  <h2 class="page-title">Submit a Road Fine Appeal</h2>
+  <p class="page-sub">
+    Review your details below and select how you wish to appeal this fine.
+    All fields are pre-filled from your notice &mdash; please verify they are correct before submitting.
+  </p>
+
+  <div class="info-box">
+    <strong>Deadline:</strong> Appeals to the Prefect must be submitted within <strong>60 days</strong> of receiving the notice. Appeals to the Justice of the Peace must be submitted within <strong>30 days</strong>.
+    Late submissions cannot be accepted under Art.&nbsp;203 of the Italian Highway Code (D.Lgs. 285/1992).
+  </div>
+
+  <div class="success-banner" id="successBanner">
+    <strong>Appeal submitted successfully.</strong><br>
+    Your appeal has been registered. You will receive a confirmation to your email address within 48 hours along with a reference number. Please do not submit a duplicate appeal.
+  </div>
+
+  <form id="appealForm" novalidate>
+
+    <div class="form-card">
+      <div class="section-label">Offender details</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="first-name">First name</label>
+          <input type="text" id="first-name" name="offender_first_name" placeholder="First name" readonly required />
+        </div>
+        <div class="form-group">
+          <label for="last-name">Last name</label>
+          <input type="text" id="last-name" name="offender_last_name" placeholder="Last name" readonly required />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="case-id">Case ID</label>
+          <input type="text" id="case-id" name="case_id" placeholder="Case ID" readonly />
+        </div>
+        <div class="form-group">
+          <label for="fine-date">Date of notice</label>
+          <input type="date" id="fine-date" name="date" readonly required />
+        </div>
+      </div>
+
+      <div style="background:#f8f9fa;border:1px solid #e0e0e0;border-radius:7px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Total fine amount</div>
+          <div style="font-size:12px;color:#777;">Amount as stated on your notice</div>
+        </div>
+        <div class="amount-badge" id="amountDisplay">€ —</div>
+        <input type="hidden" id="total-amount" name="total_amount" />
+        <input type="hidden" id="fine-amount" name="fine_amount" />
+        <input type="hidden" id="postal-expenses" name="postal_expenses" />
+        <input type="hidden" id="offender-email" name="offender_email" />
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="section-label">Choose your appeal method</div>
+      <div class="appeal-options">
+        <label class="appeal-option" id="opt-prefect">
+          <input type="radio" name="appeal_method" value="prefect" required />
+          <div class="appeal-option-text">
+            <h3>Appeal to the Prefect (Prefettura)</h3>
+            <p>An administrative appeal handled by the local prefecture. Free of charge, no lawyer required. Decision typically within 210 days. Recommended for straightforward procedural disputes.</p>
+            <p style="margin-top:6px;font-size:12px;color:#003399;font-weight:600;">Deadline: 60 days from receipt of notice</p>
+          </div>
+        </label>
+        <label class="appeal-option" id="opt-justice">
+          <input type="radio" name="appeal_method" value="justice_of_peace" required />
+          <div class="appeal-option-text">
+            <h3>Appeal to the Justice of the Peace (Giudice di Pace)</h3>
+            <p>A judicial appeal filed at the local court. Subject to a court filing fee. Legal representation is optional but recommended. Decision typically within 90 days.</p>
+            <p style="margin-top:6px;font-size:12px;color:#003399;font-weight:600;">Deadline: 30 days from receipt of notice</p>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="section-label">Reason for appeal</div>
+      <div class="form-group">
+        <label for="appeal-reason">Please describe why you are contesting this fine <span class="req">*</span></label>
+        <textarea id="appeal-reason" name="appeal_reason" placeholder="Describe the grounds for your appeal. Include any relevant facts, circumstances, or evidence that support your case." maxlength="1000" required></textarea>
+        <div class="char-count"><span id="charCount">0</span> / 1000</div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="privacy-notice">
+        By clicking &ldquo;Submit appeal&rdquo; you confirm that the information provided is accurate and truthful, and you consent to the processing of your personal data pursuant to Legislative Decree 196/2003 and EU Regulation 2016/679 (GDPR). Your data will be used solely for purposes related to this appeal procedure. <a href="#">Full privacy notice</a>.
+      </div>
+      <button type="submit" class="submit-btn">Submit appeal</button>
+    </div>
+
+  </form>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>&copy; 2024 Italian Republic &mdash; Ministry of Infrastructure and Transport. VAT: IT02355971007</div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Accessibility</a>
+      <a href="#">Legal notice</a>
+    </div>
+  </div>
+</footer>
+
+<div class="flag-bar"></div>
+
+<script>
+  function getParam(name) {
+    return new URLSearchParams(window.location.search).get(name) || '';
+  }
+
+  const firstName      = getParam('offender_first_name');
+  const lastName       = getParam('offender_last_name');
+  const amount         = getParam('total_amount');
+  const fineAmount     = getParam('fine_amount');
+  const postalExpenses = getParam('postal_expenses');
+  const date           = getParam('date');
+  const caseId         = getParam('case_id');
+  const offenderEmail  = getParam('offender_email');
+
+  if (firstName)      document.getElementById('first-name').value      = firstName;
+  if (lastName)       document.getElementById('last-name').value       = lastName;
+  if (date)           document.getElementById('fine-date').value       = date;
+  if (caseId)         document.getElementById('case-id').value         = caseId;
+  if (offenderEmail)  document.getElementById('offender-email').value  = offenderEmail;
+  if (fineAmount)     document.getElementById('fine-amount').value     = fineAmount;
+  if (postalExpenses) document.getElementById('postal-expenses').value = postalExpenses;
+
+  if (amount) {
+    document.getElementById('total-amount').value = amount;
+    const num = parseFloat(amount);
+    document.getElementById('amountDisplay').textContent =
+      isNaN(num) ? '€ —' : '€ ' + num.toFixed(2).replace('.', ',');
+  }
+
+  const textarea = document.getElementById('appeal-reason');
+  const charCount = document.getElementById('charCount');
+  textarea.addEventListener('input', function() {
+    charCount.textContent = this.value.length;
+  });
+
+  document.querySelectorAll('.appeal-option input[type="radio"]').forEach(function(radio) {
+    radio.addEventListener('change', function() {
+      document.querySelectorAll('.appeal-option').forEach(function(el) {
+        el.classList.remove('selected');
+        el.style.borderColor = '';
+      });
+      this.closest('.appeal-option').classList.add('selected');
+    });
+  });
+
+  document.getElementById('appealForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const requiredFields = this.querySelectorAll('input[required]:not([type="radio"]), textarea[required]');
+    let valid = true;
+
+    requiredFields.forEach(function(field) {
+      if (!field.value.trim()) {
+        field.style.borderColor = '#cc0000';
+        valid = false;
+      } else {
+        field.style.borderColor = '';
+      }
+    });
+
+    const methodSelected = this.querySelector('input[name="appeal_method"]:checked');
+    if (!methodSelected) {
+      document.querySelectorAll('.appeal-option').forEach(function(el) {
+        el.style.borderColor = '#cc0000';
+      });
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    const submitBtn = this.querySelector('.submit-btn');
+    submitBtn.textContent = 'Submitting...';
+    submitBtn.disabled = true;
+
+    const payload = {
+      case_id:       document.getElementById('case-id').value,
+      appeal_method: methodSelected.value,
+      appeal_reason: document.getElementById('appeal-reason').value
+    };
+
+    try {
+      const response = await fetch('https://road-fine.netlify.app/.netlify/functions/submit-appeal', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      console.log('Webhook status:', response.status, response.statusText);
+    } catch (err) {
+      console.error('Webhook error:', err);
+      submitBtn.textContent = 'Submit appeal';
+      submitBtn.disabled = false;
+      alert('Something went wrong submitting your appeal. Please try again.\n\nError: ' + err.message);
+      return;
+    }
+
+    document.getElementById('appealForm').style.display = 'none';
+    document.getElementById('successBanner').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Officials Portal — Issue Fine</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; background: #f0f2f5; color: #1a1a1a; font-size: 15px; }
+    .flag-bar { height: 5px; background: linear-gradient(to right, #009246 33%, #ffffff 33%, #ffffff 66%, #ce2b37 66%); }
+    .header { background: #fff; border-bottom: 1px solid #d9d9d9; padding: 16px 32px; display: flex; align-items: center; gap: 18px; }
+    .logo-circle { width: 52px; height: 52px; border-radius: 50%; background: #003399; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo-circle span { color: #fff; font-size: 19px; font-weight: 600; }
+    .org-info h1 { font-size: 15px; font-weight: 600; color: #1a1a1a; }
+    .org-info p  { font-size: 12px; color: #666; margin-top: 2px; }
+    .badge-official { margin-left: auto; background: #fff3cd; border: 1px solid #ffc107; color: #856404; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .breadcrumb { padding: 9px 32px; font-size: 12px; color: #666; background: #f8f8f8; border-bottom: 1px solid #e5e5e5; }
+    .breadcrumb a { color: #003399; text-decoration: none; }
+    .main { padding: 32px; max-width: 680px; margin: 0 auto; }
+    .page-title { font-size: 22px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; }
+    .page-sub { font-size: 14px; color: #555; margin-bottom: 28px; line-height: 1.7; }
+    .info-box { background: #fff8e1; border-left: 4px solid #ffc107; padding: 13px 16px; border-radius: 0 6px 6px 0; margin-bottom: 28px; font-size: 13.5px; color: #5a4500; line-height: 1.65; }
+    .form-card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 26px 28px; margin-bottom: 20px; }
+    .section-label { font-size: 11px; font-weight: 700; color: #003399; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid #e8e8e8; padding-bottom: 10px; margin-bottom: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+    .form-row.full { grid-template-columns: 1fr; }
+    .form-row:last-child { margin-bottom: 0; }
+    .form-group label { display: block; font-size: 12px; color: #444; margin-bottom: 5px; font-weight: 600; }
+    .form-group label .req { color: #cc0000; margin-left: 2px; }
+    .form-group input,
+    .form-group select { width: 100%; padding: 9px 11px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; color: #1a1a1a; background: #f9f9f9; font-family: inherit; transition: border-color 0.15s, box-shadow 0.15s; }
+    .form-group select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
+    .form-group input:focus,
+    .form-group select:focus { outline: none; background: #fff; border-color: #003399; box-shadow: 0 0 0 3px rgba(0,51,153,0.1); }
+    .form-group input::placeholder { color: #bbb; }
+    .form-group select:disabled { background: #f0f0f0; color: #999; cursor: not-allowed; }
+    .article-info { margin-top: 10px; background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 6px; padding: 12px 16px; display: none; }
+    .article-info .ai-row { display: flex; gap: 24px; }
+    .article-info .ai-item { flex: 1; }
+    .article-info .ai-label { font-size: 11px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+    .article-info .ai-value { font-size: 15px; font-weight: 600; color: #1a1a1a; }
+    .submit-btn { background: #003399; color: #fff; border: none; padding: 13px 36px; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; letter-spacing: 0.02em; font-family: inherit; transition: background 0.15s; }
+    .submit-btn:hover { background: #0040cc; }
+    .submit-btn:active { background: #002277; }
+    .submit-btn:disabled { background: #9aabbf; cursor: not-allowed; }
+    .success-banner { display: none; background: #e6f4ea; border: 1px solid #34a853; border-radius: 7px; padding: 16px 20px; font-size: 14px; color: #1e6b33; margin-bottom: 24px; line-height: 1.6; }
+    .error-banner { display: none; background: #fce8e6; border: 1px solid #ea4335; border-radius: 7px; padding: 16px 20px; font-size: 14px; color: #711200; margin-bottom: 24px; line-height: 1.6; }
+    .field-error { border-color: #cc0000 !important; }
+    .footer { background: #1a1a2e; color: rgba(255,255,255,0.6); padding: 22px 32px; margin-top: 40px; font-size: 12px; line-height: 1.8; }
+    .footer-inner { max-width: 680px; margin: 0 auto; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+    .footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+    .footer-links { display: flex; gap: 16px; }
+
+    /* Login Gate */
+    #loginGate { display: none; }
+    #portalContent { display: none; }
+    .login-wrap { min-height: calc(100vh - 200px); display: flex; align-items: center; justify-content: center; padding: 32px; }
+    .login-card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 36px 40px; width: 100%; max-width: 420px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .login-card .lock-icon { width: 48px; height: 48px; background: #003399; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; }
+    .login-card .lock-icon svg { width: 22px; height: 22px; fill: #fff; }
+    .login-card h2 { text-align: center; font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+    .login-card p { text-align: center; font-size: 13px; color: #666; margin-bottom: 24px; }
+    .login-card .form-group { margin-bottom: 16px; }
+    .login-card .form-group label { font-size: 12px; font-weight: 600; color: #444; display: block; margin-bottom: 5px; }
+    .login-card .form-group input { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; background: #f9f9f9; font-family: inherit; }
+    .login-card .form-group input:focus { outline: none; background: #fff; border-color: #003399; box-shadow: 0 0 0 3px rgba(0,51,153,0.1); }
+    .login-btn { background: #003399; color: #fff; border: none; padding: 12px; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; font-family: inherit; transition: background 0.15s; margin-top: 4px; }
+    .login-btn:hover { background: #0040cc; }
+    .login-error { color: #cc0000; font-size: 13px; text-align: center; margin-top: 12px; display: none; }
+    .logout-btn { font-size: 12px; background: none; border: 1px solid #ccc; border-radius: 4px; padding: 4px 12px; color: #555; cursor: pointer; margin-left: auto; font-family: inherit; }
+    .logout-btn:hover { background: #f5f5f5; }
+
+    @media (max-width: 600px) {
+      .header { padding: 14px 16px; }
+      .breadcrumb { padding: 9px 16px; }
+      .main { padding: 20px 16px; }
+      .form-card { padding: 18px 16px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer { padding: 18px 16px; }
+      .footer-inner { flex-direction: column; gap: 10px; }
+      .login-card { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="flag-bar"></div>
+
+<header class="header">
+  <div class="logo-circle"><span>RI</span></div>
+  <div class="org-info">
+    <h1>Official Road Fine Administrative Office</h1>
+    <p>Italian Republic &mdash; Ministry of Infrastructure and Transport</p>
+  </div>
+  <span class="badge-official" id="officialBadge" style="display:none;">Officials Only</span>
+  <button class="logout-btn" id="logoutBtn" style="display:none;" onclick="logout()">Log out</button>
+</header>
+
+<div class="breadcrumb">
+  <a href="index.html">Home</a> &rsaquo; Officials Portal
+</div>
+
+<!-- LOGIN GATE -->
+<div id="loginGate">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="lock-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2z"/>
+        </svg>
+      </div>
+      <h2>Officials Portal</h2>
+      <p>This area is restricted to authorised traffic officials only.</p>
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter officials password" autocomplete="current-password" />
+      </div>
+      <button class="login-btn" onclick="doLogin()">Sign in</button>
+      <div class="login-error" id="loginError">Incorrect password. Please try again.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PORTAL CONTENT -->
+<div id="portalContent">
+  <main class="main">
+
+    <h2 class="page-title">Issue a Road Fine</h2>
+    <p class="page-sub">
+      Complete the form below to issue a new road fine. All fields are required.
+      The fine will be registered and the offender will be notified automatically.
+    </p>
+
+    <div class="info-box">
+      <strong>Reminder:</strong> Ensure all details are accurate before submitting. Issued fines are logged and cannot be deleted without supervisor approval.
+    </div>
+
+    <div class="success-banner" id="successBanner">
+      <strong>Fine issued successfully.</strong><br>
+      The fine has been registered in the system. The offender will receive a notification within 24 hours.
+    </div>
+
+    <div class="error-banner" id="errorBanner">
+      <strong>Submission failed.</strong><br>
+      <span id="errorDetail">Something went wrong. Please try again.</span>
+    </div>
+
+    <form id="fineForm" novalidate>
+
+      <div class="form-card">
+        <div class="section-label">Offender details</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="offenderFirstName">First name <span class="req">*</span></label>
+            <input type="text" id="offenderFirstName" name="offender_first_name" placeholder="First name" required autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label for="offenderLastName">Last name <span class="req">*</span></label>
+            <input type="text" id="offenderLastName" name="offender_last_name" placeholder="Last name" required autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="form-row full">
+          <div class="form-group">
+            <label for="offenderEmail">Email address <span class="req">*</span></label>
+            <input type="email" id="offenderEmail" name="offender_email" placeholder="offender@example.com" required autocomplete="off" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="section-label">Fine details</div>
+
+        <div class="form-row full">
+          <div class="form-group">
+            <label for="articleSelect">Article violated <span class="req">*</span></label>
+            <select id="articleSelect" name="article_id" required>
+              <option value="">Loading articles…</option>
+            </select>
+            <div class="article-info" id="articleInfo">
+              <div class="ai-row">
+                <div class="ai-item">
+                  <div class="ai-label">Fine amount</div>
+                  <div class="ai-value" id="infoFineAmount">—</div>
+                </div>
+                <div class="ai-item">
+                  <div class="ai-label">Postal expenses</div>
+                  <div class="ai-value" id="infoPostalExpense">—</div>
+                </div>
+                <div class="ai-item">
+                  <div class="ai-label">Total</div>
+                  <div class="ai-value" id="infoTotal">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <button type="submit" class="submit-btn" id="submitBtn">Issue fine</button>
+      </div>
+
+    </form>
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>&copy; 2024 Italian Republic &mdash; Ministry of Infrastructure and Transport. VAT: IT02355971007</div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Accessibility</a>
+      <a href="#">Legal notice</a>
+    </div>
+  </div>
+</footer>
+
+<div class="flag-bar"></div>
+
+<script>
+  // --- Auth ---
+  const OFFICIALS_PASSWORD = 'admin123';
+  const SESSION_KEY = 'officials_auth';
+
+  function hashSimple(str) {
+    // lightweight obfuscation so the PW isn't trivially visible in plain text
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+
+  function isAuthenticated() {
+    return sessionStorage.getItem(SESSION_KEY) === hashSimple(OFFICIALS_PASSWORD);
+  }
+
+  function doLogin() {
+    const pw = document.getElementById('loginPassword').value;
+    if (pw === OFFICIALS_PASSWORD) {
+      sessionStorage.setItem(SESSION_KEY, hashSimple(OFFICIALS_PASSWORD));
+      showPortal();
+    } else {
+      document.getElementById('loginError').style.display = 'block';
+      document.getElementById('loginPassword').style.borderColor = '#cc0000';
+    }
+  }
+
+  function logout() {
+    sessionStorage.removeItem(SESSION_KEY);
+    location.reload();
+  }
+
+  function showPortal() {
+    document.getElementById('loginGate').style.display = 'none';
+    document.getElementById('portalContent').style.display = 'block';
+    document.getElementById('officialBadge').style.display = '';
+    document.getElementById('logoutBtn').style.display = '';
+    loadArticles();
+  }
+
+  // Allow Enter key on password field
+  document.getElementById('loginPassword').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doLogin();
+  });
+
+  // Check session on load
+  if (isAuthenticated()) {
+    showPortal();
+  } else {
+    document.getElementById('loginGate').style.display = 'block';
+  }
+
+  // --- Articles ---
+  // Fallback data from student.articles (used if the API is unreachable)
+  const ARTICLES_FALLBACK = [
+    { article_id: 7,   fine_amount: 20.00,  postal_expense: 13.00 },
+    { article_id: 141, fine_amount: 42.00,  postal_expense: 13.00 },
+    { article_id: 142, fine_amount: 173.00, postal_expense: 13.00 },
+    { article_id: 145, fine_amount: 87.00,  postal_expense: 13.00 },
+    { article_id: 146, fine_amount: 42.00,  postal_expense: 13.00 },
+    { article_id: 148, fine_amount: 167.00, postal_expense: 13.00 },
+    { article_id: 149, fine_amount: 173.00, postal_expense: 13.00 },
+    { article_id: 157, fine_amount: 35.00,  postal_expense: 13.00 },
+    { article_id: 158, fine_amount: 87.00,  postal_expense: 13.00 },
+    { article_id: 172, fine_amount: 165.00, postal_expense: 13.00 }
+  ];
+
+  let articlesData = [];
+
+  function populateArticles(data) {
+    const select = document.getElementById('articleSelect');
+    select.innerHTML = '<option value="">Select an article…</option>';
+    data.forEach(function(a) {
+      const opt = document.createElement('option');
+      opt.value = a.article_id;
+      const fine = parseFloat(a.fine_amount).toFixed(2).replace('.', ',');
+      opt.textContent = 'Art. ' + a.article_id + '  —  €' + fine;
+      select.appendChild(opt);
+    });
+    select.disabled = false;
+  }
+
+  // ← Change this to your server IP and port if needed
+  const API_BASE = 'http://86.119.44.174:5000';
+
+  async function loadArticles() {
+    const select = document.getElementById('articleSelect');
+    try {
+      const res = await fetch(API_BASE + '/articles');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!Array.isArray(data) || data.length === 0) throw new Error('Empty response');
+      articlesData = data;
+      populateArticles(articlesData);
+    } catch (err) {
+      // API unreachable — use fallback data silently
+      console.warn('API unavailable, using local article data:', err.message);
+      articlesData = ARTICLES_FALLBACK;
+      populateArticles(articlesData);
+    }
+  }
+
+  document.getElementById('articleSelect').addEventListener('change', function() {
+    const id = this.value;
+    const info = document.getElementById('articleInfo');
+    if (!id) { info.style.display = 'none'; return; }
+    const article = articlesData.find(function(a) { return String(a.article_id) === String(id); });
+    if (!article) { info.style.display = 'none'; return; }
+
+    const fine    = parseFloat(article.fine_amount    || 0);
+    const postal  = parseFloat(article.postal_expense || 0);
+    const total   = fine + postal;
+
+    document.getElementById('infoFineAmount').textContent    = '€ ' + fine.toFixed(2).replace('.', ',');
+    document.getElementById('infoPostalExpense').textContent = '€ ' + postal.toFixed(2).replace('.', ',');
+    document.getElementById('infoTotal').textContent         = '€ ' + total.toFixed(2).replace('.', ',');
+    info.style.display = 'block';
+  });
+
+  // --- Form submit ---
+  document.getElementById('fineForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    // Clear previous errors
+    document.querySelectorAll('.field-error').forEach(function(el) { el.classList.remove('field-error'); });
+    document.getElementById('successBanner').style.display = 'none';
+    document.getElementById('errorBanner').style.display = 'none';
+
+    const firstName  = document.getElementById('offenderFirstName').value.trim();
+    const lastName   = document.getElementById('offenderLastName').value.trim();
+    const email      = document.getElementById('offenderEmail').value.trim();
+    const articleId  = document.getElementById('articleSelect').value;
+
+    let valid = true;
+    if (!firstName) { document.getElementById('offenderFirstName').classList.add('field-error'); valid = false; }
+    if (!lastName)  { document.getElementById('offenderLastName').classList.add('field-error');  valid = false; }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      document.getElementById('offenderEmail').classList.add('field-error'); valid = false;
+    }
+    if (!articleId) { document.getElementById('articleSelect').classList.add('field-error'); valid = false; }
+    if (!valid) return;
+
+    // Build payload
+    const article = articlesData.find(function(a) { return String(a.article_id) === String(articleId); });
+    const fineAmt    = parseFloat(article ? article.fine_amount    : 0);
+    const postalAmt  = parseFloat(article ? article.postal_expense : 0);
+    const totalAmt   = fineAmt + postalAmt;
+
+    const payload = {
+      offender_first_name: firstName,
+      offender_last_name:  lastName,
+      offender_email:      email,
+      article_id:          articleId,
+      fine_amount:         fineAmt.toFixed(2),
+      postal_expenses:     postalAmt.toFixed(2),
+      total_amount:        totalAmt.toFixed(2),
+      issued_at:           new Date().toISOString()
+    };
+
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.textContent = 'Issuing fine…';
+    submitBtn.disabled = true;
+
+    try {
+      const response = await fetch('/.netlify/functions/create-fine', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (!response.ok) {
+        const body = await response.text();
+        throw new Error('Server responded ' + response.status + ': ' + body);
+      }
+
+      document.getElementById('fineForm').style.display = 'none';
+      document.getElementById('successBanner').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      console.error('Submit error:', err);
+      document.getElementById('errorDetail').textContent = err.message;
+      document.getElementById('errorBanner').style.display = 'block';
+      submitBtn.textContent = 'Issue fine';
+      submitBtn.disabled = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+</script>
+
+</body>
+</html>
